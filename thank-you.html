@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="5;url=index.html">
+    <title>Thank You | Voyage 1</title>
+    <link rel="icon" type="image/webp" href="assets/images/favicon.webp">
+    <style>
+        *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#183457;color:#fff;min-height:100vh;display:grid;place-items:center;padding:24px}
+        .card{width:min(680px,100%);background:#fff;color:#183457;border-radius:18px;padding:48px 34px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.18);border-top:4px solid #d7a83d}
+        .logo{width:76px;height:76px;object-fit:contain;margin-bottom:22px}.tick{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:#eef6f1;font-size:31px}
+        h1{font-size:clamp(32px,5vw,48px);margin:0 0 14px;font-weight:500} p{margin:0;color:#607089;font-size:16px;line-height:1.7}.countdown{margin-top:26px;padding:14px 18px;background:#f7f4ef;border-radius:10px;color:#183457;font-weight:600}.seconds{display:inline-block;min-width:18px;color:#c69325;font-size:20px}.home{display:inline-block;margin-top:26px;color:#183457;text-decoration:none;border-bottom:1px solid #183457;padding-bottom:2px}
+    </style>
+</head>
+<body>
+    <main class="card">
+        <img class="logo" src="assets/images/voyage-one-logo__png.webp" alt="Voyage 1">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h1>Thank you!</h1>
+        <p>Your enquiry has been submitted successfully. Our team will get back to you shortly.</p>
+        <div class="countdown" aria-live="polite">You will be automatically redirected to homepage after <span id="seconds" class="seconds">5</span> sec.</div>
+        <a class="home" href="index.html">Go to homepage now</a>
+    </main>
+    <script>
+        (function(){
+            let remaining=5;
+            const el=document.getElementById('seconds');
+            const timer=setInterval(function(){
+                remaining-=1;
+                if(remaining<=0){clearInterval(timer);window.location.replace('index.html');return;}
+                el.textContent=remaining;
+            },1000);
+        })();
+    </script>
+  <script src="js/static-forms.js"></script>
+</body>
+</html>
